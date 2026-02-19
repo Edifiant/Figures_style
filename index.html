@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Révisions Brevet : Figures de Style (30 Exos)</title>
+    <style>
+        :root {
+            --bg-color: #f0f2f5;
+            --primary: #2c3e50;
+            --secondary: #34495e;
+            
+            /* Palette Catégories */
+            --analogie: #3498db;      
+            --opposition: #e74c3c;    
+            --amplification: #f1c40f; 
+            --attenuation: #9b59b6;   
+            --construction: #2ecc71;  
+            --sonorite: #e67e22;      
+            --substitution: #7f8c8d;  
+            
+            --success: #27ae60;
+            --error: #c0392b;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            color: #333;
+        }
+
+        h1 {
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-align: center;
+        }
+
+        /* Titres des niveaux */
+        .level-title {
+            width: 100%;
+            max-width: 800px;
+            background: var(--primary);
+            color: white;
+            padding: 10px;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 1.2em;
+            font-weight: bold;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .subtitle { margin-bottom: 20px; color: #666; text-align: center; }
+
+        /* --- CARTE MENTALE (Scroll Horizontal) --- */
+        .mindmap-container {
+            width: 100%;
+            overflow-x: auto;
+            padding-bottom: 20px;
+            scrollbar-width: thin;
+            scrollbar-color: var(--primary) #ddd;
+        }
+
+        .mindmap-container::-webkit-scrollbar { height: 10px; }
+        .mindmap-container::-webkit-scrollbar-track { background: #ddd; border-radius: 5px; }
+        .mindmap-container::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 5px; }
+
+        .mindmap {
+            display: flex;
+            flex-wrap: nowrap;
+            gap: 20px;
+            padding: 10px;
+            width: max-content;
+            margin: 0 auto;
+        }
+
+        .category-col {
+            flex: 0 0 220px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .category-node {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1em;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+            margin-bottom: 20px;
+            border: 4px solid white;
+            user-select: none;
+        }
+
+        /* Couleurs */
+        .analogie { background-color: var(--analogie); }
+        .opposition { background-color: var(--opposition); }
+        .amplification { background-color: var(--amplification); color: #333; }
+        .attenuation { background-color: var(--attenuation); }
+        .construction { background-color: var(--construction); }
+        .sonorite { background-color: var(--sonorite); }
+        .substitution { background-color: var(--substitution); }
+
+        .figures-list { display: flex; flex-direction: column; gap: 12px; width: 100%; }
+
+        .figure-card {
+            background: white;
+            width: 100%;
+            padding: 12px 15px;
+            border-radius: 8px;
+            box-sizing: border-box;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            cursor: pointer;
+            border-left: 5px solid #ccc;
+            transition: transform 0.2s;
+        }
+        
+        .figure-card:hover { transform: translateY(-2px); }
+
+        /* Couleurs bordures */
+        .analogie .figure-card { border-left-color: var(--analogie); }
+        .opposition .figure-card { border-left-color: var(--opposition); }
+        .amplification .figure-card { border-left-color: var(--amplification); }
+        .attenuation .figure-card { border-left-color: var(--attenuation); }
+        .construction .figure-card { border-left-color: var(--construction); }
+        .sonorite .figure-card { border-left-color: var(--sonorite); }
+        .substitution .figure-card { border-left-color: var(--substitution); }
+
+        .figure-card h3 { margin: 0; font-size: 0.95em; color: var(--primary); display: flex; justify-content: space-between; }
+        
+        .details {
+            display: none;
+            margin-top: 10px;
+            padding-top: 8px;
+            border-top: 1px solid #f0f0f0;
+            font-size: 0.85em;
+            line-height: 1.4;
+            color: #555;
+        }
+        .figure-card.active .details { display: block; animation: slideDown 0.3s ease; }
+        @keyframes slideDown { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
+        .example { font-style: italic; color: #d35400; margin-top: 6px; display: block; background: #fff8f0; padding: 6px; border-radius: 4px; border-left: 2px solid #d35400; }
+        .hint { font-size: 0.7em; color: #aaa; }
+
+        /* --- SECTION EXERCICES --- */
+        .quiz-section {
+            width: 100%;
+            max-width: 800px;
+            margin-top: 20px;
+            padding-bottom: 50px;
+        }
+
+        .question-block {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+            margin-bottom: 20px;
+            border-left: 5px solid transparent;
+        }
+
+        .question-text {
+            font-weight: bold;
+            font-size: 1.1em;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+
+        .citation {
+            font-family: 'Georgia', serif;
+            font-style: italic;
+            color: #555;
+            background: #eee;
+            padding: 15px;
+            border-radius: 6px;
+            border-left: 4px solid var(--primary);
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .btn-option {
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            background: white;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.95em;
+            transition: all 0.2s;
+            text-align: left;
+            color: #444;
+        }
+
+        .btn-option:hover:not(.disabled) {
+            background-color: #f0f4f8;
+            border-color: #bdc3c7;
+        }
+
+        .btn-option.correct {
+            background-color: #d4edda;
+            border-color: var(--success);
+            color: var(--success);
+            font-weight: bold;
+        }
+
+        .btn-option.wrong {
+            background-color: #f8d7da;
+            border-color: var(--error);
+            color: var(--error);
+            opacity: 0.6;
+        }
+        
+        .disabled { cursor: not-allowed; pointer-events: none; }
+
+        .feedback {
+            margin-top: 15px;
+            padding: 12px;
+            border-radius: 6px;
+            display: none;
+            font-size: 0.95em;
+        }
+        .feedback.show { display: block; animation: slideDown 0.3s ease; }
+
+        /* Score sticky en bas */
+        #score-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--primary);
+            color: white;
+            padding: 15px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.2em;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.2);
+            transform: translateY(100%);
+            transition: transform 0.3s;
+            z-index: 100;
+        }
+        #score-bar.visible { transform: translateY(0); }
+
+        @media (max-width: 600px) {
+            .options { grid-template-columns: 1fr; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <h1>Grand Quiz : Figures de Style (collège Alain)</h1>
+    <p class="subtitle">30 questions pour devenir un expert du Brevet.</p>
+
+    <div class="mindmap-container">
+        <div class="mindmap">
+            <div class="category-col">
+                <div class="category-node analogie">Images et<br>analogie</div>
+                <div class="figures-list analogie">
+                    <div class="figure-card" onclick="toggleDetails(this)">
+                        <h3>Comparaison <span class="hint">▼</span></h3>
+                        <div class="details">Outil de comparaison (comme, tel...). <span class="example">"Fort <strong>comme</strong> un Turc."</span></div>
+                    </div>
+                    <div class="figure-card" onclick="toggleDetails(this)">
+                        <h3>Métaphore <span class="hint">▼</span></h3>
+                        <div class="details">Comparaison directe sans outil. <span class="example">"Cet homme est <strong>un lion</strong>."</span></div>
+                    </div>
+                    <div class="figure-card" onclick="toggleDetails(this)">
+                        <h3>Personnification <span class="hint">▼</span></h3>
+                        <div class="details">Traits humains à un objet/animal. <span class="example">"Le vent <strong>hurle</strong>."</span></div>
+                    </div>
+                    <div class="figure-card" onclick="toggleDetails(this)">
+                        <h3>Allégorie <span class="hint">▼</span></h3>
+                        <div class="details">Idée abstraite représentée concrètement. <span class="example">"La <strong>Faucheuse</strong>." (La Mort)</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="category-col">
+                <div class="category-node opposition">Opposition<br>(contraires)</div>
+                <div class="figures-list opposition">
+                    <div class="figure-card" onclick="toggleDetails(this)">
+                        <h3>Antithèse <span class="hint">▼</span></h3>
+                        <div class="details">Deux mots opposés dans une phrase. <span class="example">"Je <strong>vis</strong>, je <strong>meurs</strong>."</span></div>
+                    </div>
+                    <div class="figure-card" onclick="toggleDetails(this)">
+                        <h3>Oxymore <span class="hint">▼</span></h3>
+                        <div class="details">Deux mots opposés collés. <span class="example">"Une <strong>obscure clarté</strong>."</span></div>
+                    </div>
+                    <div class="figure-card" onclick="toggleDetails(this)">
+                        <h3>Antiphrase <span class="hint">▼</span></h3>
+                        <div class="details">Ironie (dire le contraire). <span class="example">"<strong>Bravo !</strong>" (pour : c'est nul)</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="category-col">
+                <div class="category-node sonorite">Sonorités<br>(poésie)</div>
+                <div class="figures-list sonorite">
+                    <div class="figure-card" onclick="toggleDetails(this)">
+                        <h3>Allitération <span class="hint">▼</span></h3>
+                        <div class="details">Répétition d'un son consonne. <span class="example">"Pour qui <strong>s</strong>ont <strong>c</strong>es <strong>s</strong>erpents..."</span></div>
+                    </div>
+                    <div class="figure-card" onclick="toggleDetails(this)">
+                        <h3>Assonance <span class="hint">▼</span></h3>
+                        <div class="details">Répétition d'un son voyelle. <span class="example">"Tout m'<strong>a</strong>fflige et me n<strong>ui</strong>t..."</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="category-col">
+                <div class="category-node amplification">Intensité<br>(+/-)</div>
+                <div class="figures-list amplification">
+                    <div class="figure-card" onclick="toggleDetails(this)">
+                        <h3>Hyperbole <span class="hint">▼</span></h3>
+                        <div class="details">Exagération forte. <span class="example">"Je <strong>meurs</strong> de faim."</span></div>
+                    </div>
+                    <div class="figure-card" onclick="toggleDetails(this)">
+                        <h3>Gradation <span class="hint">▼</span></h3>
+                        <div class="details">Énumération croissante. <span class="example">"Je marche, je cours, je vole."</span></div>
+                    </div>
+                    <div class="figure-card" onclick="toggleDetails(this)" style="border-left-color: var(--attenuation);">
+                        <h3>Euphémisme <span class="hint">▼</span></h3>
+                        <div class="details">Adoucir une réalité. <span class="example">"Les <strong>non-voyants</strong>."</span></div>
+                    </div>
+                    <div class="figure-card" onclick="toggleDetails(this)" style="border-left-color: var(--attenuation);">
+                        <h3>Litote <span class="hint">▼</span></h3>
+                        <div class="details">Dire moins pour suggérer plus. <span class="example">"Ce n'est <strong>pas mauvais</strong>."</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="category-col">
+                <div class="category-node construction">Structure<br>et syntaxe</div>
+                <div class="figures-list construction">
+                    <div class="figure-card" onclick="toggleDetails(this)">
+                        <h3>Anaphore <span class="hint">▼</span></h3>
+                        <div class="details">Répétition début phrase/vers. <span class="example">"<strong>Paris</strong> outragé, <strong>Paris</strong> brisé..."</span></div>
+                    </div>
+                    <div class="figure-card" onclick="toggleDetails(this)">
+                        <h3>Parallélisme <span class="hint">▼</span></h3>
+                        <div class="details">Construction identique (AB / AB). <span class="example">"Et jamais je ne pleure et jamais je ne ris."</span></div>
+                    </div>
+                    <div class="figure-card" onclick="toggleDetails(this)">
+                        <h3>Chiasme <span class="hint">▼</span></h3>
+                        <div class="details">Structure croisée (AB / BA). <span class="example">"Il faut <strong>manger</strong> pour <strong>vivre</strong>..."</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="category-col">
+                <div class="category-node substitution">Substitution<br>(remplacer)</div>
+                <div class="figures-list substitution">
+                    <div class="figure-card" onclick="toggleDetails(this)">
+                        <h3>Métonymie <span class="hint">▼</span></h3>
+                        <div class="details">Contenu pour contenant. <span class="example">"Boire <strong>un verre</strong>."</span></div>
+                    </div>
+                    <div class="figure-card" onclick="toggleDetails(this)">
+                        <h3>Périphrase <span class="hint">▼</span></h3>
+                        <div class="details">Une expression pour un mot. <span class="example">"Le <strong>Roi des animaux</strong>."</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="quiz-section">
+
+        <div class="level-title">Niveau 1 : Les incontournables</div>
+
+        <div class="question-block">
+            <div class="question-text">1. Quelle est cette figure de style ?</div>
+            <span class="citation">"Cette <strong>obscure clarté</strong> qui tombe des étoiles..." (Corneille)</span>
+            <div class="options">
+                <button class="btn-option" onclick="verif(this, false, 'Non, l\'antithèse sépare les mots.')">Antithèse</button>
+                <button class="btn-option" onclick="verif(this, true, 'Bravo ! Deux mots opposés collés.')">Oxymore</button>
+                <button class="btn-option" onclick="verif(this, false, 'Ce n\'est pas une exagération.')">Hyperbole</button>
+                <button class="btn-option" onclick="verif(this, false, 'Pas de comparaison ici.')">Métaphore</button>
+            </div>
+            <div class="feedback"></div>
+        </div>
+
+        <div class="question-block">
+            <div class="question-text">2. Identifiez la figure :</div>
+            <span class="citation">"La terre est bleue <strong>comme</strong> une orange." (Eluard)</span>
+            <div class="options">
+                <button class="btn-option" onclick="verif(this, true, 'Exact ! Il y a l\'outil \'comme\'.')">Comparaison</button>
+                <button class="btn-option" onclick="verif(this, false, 'Non, il y a un outil de comparaison.')">Métaphore</button>
+                <button class="btn-option" onclick="verif(this, false, 'L\'orange n\'est pas un humain.')">Personnification</button>
+                <button class="btn-option" onclick="verif(this, false, 'Pas une idée abstraite.')">Allégorie</button>
+            </div>
+            <div class="feedback"></div>
+        </div>
+
+        <div class="question-block">
+            <div class="question-text">3. Qu'utilise l'auteur ici ?</div>
+            <span class="citation">"Je <strong>meurs</strong> de soif !"</span>
+            <div class="options">
+                <button class="btn-option" onclick="verif(this, false, 'Non, la litote atténue.')">Litote</button>
+                <button class="btn-option" onclick="verif(this, false, 'Non, l\'euphémisme adoucit.')">Euphémisme</button>
+                <button class="btn-option" onclick="verif(this, true, 'Correct ! Exagération volontaire.')">Hyperbole</button>
+                <button class="btn-option" onclick="verif(this, false, 'Pas de répétition.')">Gradation</button>
+            </div>
+            <div class="feedback"></div>
+        </div>
+
+        <div class="question-block">
+            <div class="question-text">4. Quelle figure de construction ?</div>
+            <span class="citation">"<strong>Rome</strong>, l'unique objet...<br><strong>Rome</strong>, à qui vient ton bras..."</span>
+            <div class="options">
+                <button class="btn-option" onclick="verif(this, false, 'Non.')">Accumulation</button>
+                <button class="btn-option" onclick="verif(this, true, 'Bravo ! Répétition en début de vers.')">Anaphore</button>
+                <button class="btn-option" onclick="verif(this, false, 'Non.')">Périphrase</button>
+                <button class="btn-option" onclick="verif(this, false, 'Pas croisé.')">Chiasme</button>
+            </div>
+            <div class="feedback"></div>
+        </div>
+
+        <div class="question-block">
+            <div class="question-text">5. On remplace le contenu par le contenant :</div>
+            <span class="citation">"Allons boire <strong>un verre</strong>."</span>
+            <div class="options">
+                <button class="btn-option" onclick="verif(this, false, 'Non.')">Métaphore</button>
+                <button class="btn-option" onclick="verif(this, true, 'Exact ! On boit le liquide, pas le verre.')">Métonymie</button>
+                <button class="btn-option" onclick="verif(this, false, 'Non.')">Hyperbole</button>
+                <button class="btn-option" onclick="verif(this, false, 'Non.')">Comparaison</button>
+            </div>
+            <div class="feedback"></div>
+        </div>
+
+        <div class="question-block">
+            <div class="question-text">6. Analysez les sonorités (Racine) :</div>
+            <span class="citation">"Pour qui <strong>s</strong>ont <strong>c</strong>es <strong>s</strong>erpents qui <strong>s</strong>ifflent... ?"</span>
+            <div class="options">
+                <button class="btn-option" onclick="verif(this, false, 'Assonance = voyelles.')">Assonance</button>
+                <button class="btn-option" onclick="verif(this, true, 'Bravo ! Répétition consonne [s].')">Allitération</button>
+                <button class="btn-option" onclick="verif(this, false, 'Non.')">Anaphore</button>
+                <button class="btn-option" onclick="verif(this, false, 'Non.')">Comparaison</button>
+            </div>
+            <div class="feedback"></div>
+        </div>
+
+        <div class="question-block">
+            <div class="question-text">7. Rodrigue dit à Chimène : "Je ne te hais point" :</div>
+            <span class="citation">Il dit moins ("je ne te hais pas") pour faire comprendre plus ("je t'aime").</span>
+            <div class="options">
+                <button class="btn-option" onclick="verif(this, true, 'Exact ! Atténuation pour suggérer plus.')">Litote</button>
+                <button class="btn-option" onclick="verif(this, false, 'Euphémisme = cacher une réalité dure.')">Euphémisme</button>
+                <button class="btn-option" onclick="verif(this, false, 'Non.')">Hyperbole</button>
+                <button class="btn-option" onclick="verif(this, false, 'Non.')">Antiphrase</button>
+            </div>
+            <div class="feedback"></div>
+        </div>
+
+        <div class="question-block">
+            <div class="question-text">8. Observez la structure :</div>
+            <span class="citation">"La <strong>neige</strong> fait au <strong>nord</strong> ce qu'au <strong>sud</strong> fait le <strong>sable</strong>."</span>
+            <div class="options">
+                <button class="btn-option" onclick="verif(this, false, 'Parallélisme = AB / AB.')">Parallélisme</button>
+                <button class="btn-option" onclick="verif(this, true, 'Bravo ! Structure croisée AB / BA.')">Chiasme</button>
+                <button class="btn-option" onclick="verif(this, false, 'Non.')">Oxymore</button>
+                <button class="btn-option" onclick="verif(this, false, 'Non.')">Gradation</button>
+            </div>
+            <div class="feedback"></div>
+        </div>
+
+        <div class="question-block">
+            <div class="question-text">9. Quelle figure donne vie à un objet ?</div>
+            <span class="citation">"La rue assourdissante autour de moi <strong>hurlait</strong>." (Baudelaire)</span>
+            <div class="options">
+                <button class="btn-option" onclick="verif(this, false, 'Non.')">Métaphore</button>
+                <button class="btn-option" onclick="verif(this, true, 'Exact ! Une rue ne crie pas.')">Personnification</button>
+                <button class="btn-option" onclick="verif(this, false, 'Non.')">Allégorie</button>
+                <button class="btn-option" onclick="verif(this, false, 'Non.')">Comparaison</button>
+            </div>
+            <div class="feedback"></div>
+        </div>
+
+        <div class="question-block">
+            <div class="question-text">10. Opposition :</div>
+            <span class="citation">"Des <strong>innocents</strong> dans un bagne, des <strong>anges</strong> dans un <strong>enfer</strong>." (Hugo)</span>
+            <div class="options">
+                <button class="btn-option" onclick="verif(this, false, 'Mots pas collés.')">Oxymore</button>
+                <button class="btn-option" onclick="verif(this, false, 'Pas ironique.')">Antiphrase</button>
+                <button class="btn-option" onclick="verif(this, true, 'Bravo ! Oppositions séparées.')">Antithèse</button>
+                <button class="btn-option" onclick="verif(this, false, 'Non.')">Métonymie</button>
+            </div>
+            <div class="feedback"></div>
+        </div>
+
+        <div class="level-title">Niveau 2 : perfectionnement</div>
+
+        <div class="question-block">
+            <div class="question-text">11. Apollinaire écrit à la Tour Eiffel :</div>
+            <span class="citation">"Bergère ô <strong>tour Eiffel</strong> le troupeau des ponts bêle ce matin."</span>
+            <div class="options">
+                <button class="btn-option" onclick="verif(this, true, 'Correct ! La tour devient une bergère.')">Métaphore / Personnification</button>
+                <button class="btn-option" onclick="verif(this, false, 'Pas de mot \'comme\'.')">Comparaison</button>
+                <button class="btn-option" onclick="verif(this, false, 'Non.')">Litote</button>
+                <button class="btn-option" onclick="verif(this, false, 'Non.')">Antithèse</button>
+            </div>
+            <div class="feedback"></div>
+        </div>
+
+        <div class="question-block">
+            <div class="question-text">12. Une liste de plus en plus forte :</div>
+            <span class="citation">"C'est un roc ! ... c'est un pic ! ... c'est un cap ! Que dis-je, c'est un cap ? ... C'est une péninsule !" (Rostand)</span>
+            <div class="options">
+                <button class="btn-option" onclick="verif(this, false, 'Non.')">Chiasme</button>
+                <button class="btn-option" onclick="verif(this, false, 'Non.')">Euphémisme</button>
+                <button class="btn-option" onclick="verif(this, true, 'Bravo ! Les termes sont de plus en plus grands.')">Gradation</button>
+                <button class="btn-option" onclick="verif(this, false, 'Non.')">Oxymore</button>
+            </div>
+            <div class="feedback"></div>
+        </div>
+
+        <div class="question-block">
+            <div class="question-text">13. Pour éviter de dire "Il est mort" :</div>
+            <span class="citation">"Il nous a quittés."</span>
+            <div class="options">
+                <button class="btn-option" onclick="verif(this, false, 'La litote dit moins (souvent avec \'ne pas\').')">Litote</button>
+                <button class="btn-option" onclick="verif(this, true, 'Exact ! On adoucit une réalité triste.')">Euphémisme</button>
+                <button class="btn-option" onclick="verif(this, false, 'Non.')">Hyperbole</button>
+                <button class="btn-option" onclick="verif(this, false, 'Non.')">Périphrase</button>
+            </div>
+            <div class="feedback"></div>
+        </div>
+
+        <div class="question-block">
+            <div class="question-text">14. On désigne l'auteur pour l'œuvre :</div>
+            <span class="citation">"J'ai lu un <strong>Molière</strong> hier soir."</span>
+            <div class="options">
+                <button class="btn-option" onclick="verif(this, false, 'Non.')">Métaphore</button>
+                <button class="btn-option" onclick="verif(this, true, 'Exact ! (Métonymie : la cause pour la conséquence).')">Métonymie</button>
+                <button class="btn-option" onclick="verif(this, false, 'Non.')">Synecdoque</button>
+                <button class="btn-option" onclick="verif(this, false, 'Non.')">Allégorie</button>
+            </div>
+            <div class="feedback"></div>
+        </div>
+
+        <div class="question-block">
+            <div class="question-text">15. Quelle sonorité ici ?</div>
+            <span class="citation">"Les sangl<strong>o</strong>ts l<strong>o</strong>ngs des vi<strong>o</strong>l<strong>o</strong>ns de l'aut<strong>o</strong>mne..." (Verlaine)</span>
+            <div class="options">
+                <button class="btn-option" onclick="verif(this, false, 'Allitération = consonnes.')">Allitération</button>
+                <button class="btn-option" onclick="verif(this, true, 'Bravo ! Répétition du son voyelle [o] / [on].')">Assonance</button>
+                <button class="btn-option" onclick="verif(this, false, 'Non.')">Anaphore</button>
+                <button class="btn-option" onclick="verif(this, false, 'Non.')">Parallélisme</button>
+            </div>
+            <div class="feedback"></div>
+        </div>
+
+        <div class="question-block">
+            <div class="question-text">16. On remplace le mot par sa définition :</div>
+            <span class="citation">"L'astre du jour." (pour dire : Le Soleil)</span>
+            <div class="options">
+                <button class="btn-option" onclick="verif(this, false, 'Non.')">Métonymie</button>
+                <button class="btn-option" onclick="verif(this, true, 'Exact ! Plusieurs mots pour un seul.')">Périphrase</button>
+                <button class="btn-option" onclick="verif(this, false, 'Non.')">Métaphore</button>
+                <button class="btn-option" onclick="verif(this, false, 'Non.')">Hyperbole</button>
+            </div>
+            <div class="feedback"></div>
+        </div>
+
+        <div class="question-block">
+            <div class="question-text">17. Victor Hugo écrit :</div>
+            <span class="citation">"Vivre, c'est prier. Vivre, c'est pleurer. Vivre, c'est..."</span>
+            <div class="options">
+                <button class="btn-option" onclick="verif(this, true, 'Oui, répétition en début de phrase.')">Anaphore</button>
+                <button class="btn-option" onclick="verif(this, false, 'Non.')">Epiphore</button>
+                <button class="btn-option" onclick="verif(this, false, 'Non.')">Allitération</button>
+                <button class="btn-option" onclick="verif(this, false, 'Non.')">Comparaison</button>
+            </div>
+            <div class="feedback"></div>
+        </div>
+
+        <div class="question-block">
+            <div class="question-text">18. Un contraste violent :</div>
+            <span class="citation">"Un <strong>soleil noir</strong>." (Nerval)</span>
+            <div class="options">
+                <button class="btn-option" onclick="verif(this, false, 'Mots séparés.')">Antithèse</button>
+                <button class="btn-option" onclick="verif(this, true, 'Bravo ! Mots opposés collés.')">Oxymore</button>
+                <button class="btn-option" onclick="verif(this, false, 'Non.')">Pléonasme</button>
+                <button class="btn-option" onclick="verif(this, false, 'Non.')">Hyperbole</button>
+            </div>
+            <div class="feedback"></div>
+        </div>
+
+        <div class="question-block">
+            <div class="question-text">19. Quelle figure ?</div>
+            <span class="citation">"La musique souvent me prend <strong>comme</strong> une mer !" (Baudelaire)</span>
+            <div class="options">
+                <button class="btn-option" onclick="verif(this, false, 'Non.')">Métaphore</button>
+                <button class="btn-option" onclick="verif(this, true, 'Oui, grâce au mot \'comme\'.')">Comparaison</button>
+                <button class="btn-option" onclick="verif(this, false, 'Non.')">Personnification</button>
+                <button class="btn-option" onclick="verif(this, false, 'Non.')">Allégorie</button>
+            </div>
+            <div class="feedback"></div>
+        </div>
+
+        <div class="question-block">
+            <div class="question-text">20. Image forte :</div>
+            <span class="citation">"L'homme est un loup pour l'homme."</span>
+            <div class="options">
+                <button class="btn-option" onclick="verif(this, false, 'Manque l\'outil de comparaison.')">Comparaison</button>
+                <button class="btn-option" onclick="verif(this, true, 'Exact ! Comparaison directe (A est B).')">Métaphore</button>
+                <button class="btn-option" onclick="verif(this, false, 'Non.')">Métonymie</button>
+                <button class="btn-option" onclick="verif(this, false, 'Non.')">Hyperbole</button>
+            </div>
+            <div class="feedback"></div>
+        </div>
+
+        <div class="level-title">Niveau 3 : expert et pièges</div>
+
+        <div class="question-block">
+            <div class="question-text">21. Ironie mordante :</div>
+            <span class="citation">Vous voyez une chambre en désordre et dites : "<strong>C'est du propre !</strong>"</span>
+            <div class="options">
+                <button class="btn-option" onclick="verif(this, false, 'Non.')">Oxymore</button>
+                <button class="btn-option" onclick="verif(this, true, 'Bravo ! (Dire le contraire de ce qu\'on pense).')">Antiphrase</button>
+                <button class="btn-option" onclick="verif(this, false, 'Non.')">Litote</button>
+                <button class="btn-option" onclick="verif(this, false, 'Non.')">Euphémisme</button>
+            </div>
+            <div class="feedback"></div>
+        </div>
+
+        <div class="question-block">
+            <div class="question-text">22. Structure grammaticale :</div>
+            <span class="citation">"Partir pour tout laisser, quitter pour tout abandonner."</span>
+            <div class="options">
+                <button class="btn-option" onclick="verif(this, false, 'C\'est croisé (AB/BA).')">Chiasme</button>
+                <button class="btn-option" onclick="verif(this, true, 'Exact ! Même structure (Verbe + pour + tout + Verbe).')">Parallélisme</button>
+                <button class="btn-option" onclick="verif(this, false, 'Non.')">Anaphore</button>
+                <button class="btn-option" onclick="verif(this, false, 'Non.')">Gradation</button>
+            </div>
+            <div class="feedback"></div>
+        </div>
+
+        <div class="question-block">
+            <div class="question-text">23. Figure sonore (Valéry) :</div>
+            <span class="citation">"L'insec<strong>t</strong>e ne<strong>t</strong> gra<strong>tt</strong>e la sécheresse."</span>
+            <div class="options">
+                <button class="btn-option" onclick="verif(this, false, 'Non.')">Assonance</button>
+                <button class="btn-option" onclick="verif(this, true, 'Oui, répétition des dentales [t].')">Allitération</button>
+                <button class="btn-option" onclick="verif(this, false, 'Non.')">Paronomase</button>
+                <button class="btn-option" onclick="verif(this, false, 'Non.')">Anaphore</button>
+            </div>
+            <div class="feedback"></div>
+        </div>
+
+        <div class="question-block">
+            <div class="question-text">24. Litote ou euphémisme ?</div>
+            <span class="citation">"Ce dîner n'était pas mauvais du tout." (Pour dire qu'il était excellent).</span>
+            <div class="options">
+                <button class="btn-option" onclick="verif(this, false, 'Non, on ne cache pas une réalité triste.')">Euphémisme</button>
+                <button class="btn-option" onclick="verif(this, true, 'Exact ! On utilise la négation pour dire plus.')">Litote</button>
+                <button class="btn-option" onclick="verif(this, false, 'Non.')">Antiphrase</button>
+                <button class="btn-option" onclick="verif(this, false, 'Non.')">Hyperbole</button>
+            </div>
+            <div class="feedback"></div>
+        </div>
+
+        <div class="question-block">
+            <div class="question-text">25. Figure d'image :</div>
+            <span class="citation">"Les feuilles, ces larmes d'or de l'automne."</span>
+            <div class="options">
+                <button class="btn-option" onclick="verif(this, false, 'Pas de \'comme\'.')">Comparaison</button>
+                <button class="btn-option" onclick="verif(this, true, 'Oui, métaphore (A = B).')">Métaphore</button>
+                <button class="btn-option" onclick="verif(this, false, 'Non.')">Personnification</button>
+                <button class="btn-option" onclick="verif(this, false, 'Non.')">Oxymore</button>
+            </div>
+            <div class="feedback"></div>
+        </div>
+
+        <div class="question-block">
+            <div class="question-text">26. Le lieu pour les personnes :</div>
+            <span class="citation">"L'Élysée a annoncé une nouvelle loi." (Pour : Le Président).</span>
+            <div class="options">
+                <button class="btn-option" onclick="verif(this, false, 'Non.')">Périphrase</button>
+                <button class="btn-option" onclick="verif(this, true, 'Exact ! Le lieu remplace l\'habitant.')">Métonymie</button>
+                <button class="btn-option" onclick="verif(this, false, 'Non.')">Antithèse</button>
+                <button class="btn-option" onclick="verif(this, false, 'Non.')">Allégorie</button>
+            </div>
+            <div class="feedback"></div>
+        </div>
+
+        <div class="question-block">
+            <div class="question-text">27. Structure complexe (Hugo) :</div>
+            <span class="citation">"Un <strong>roi</strong> chantait <strong>en bas</strong>, <strong>en haut</strong> mourait un <strong>dieu</strong>."</span>
+            <div class="options">
+                <button class="btn-option" onclick="verif(this, false, 'Non.')">Parallélisme</button>
+                <button class="btn-option" onclick="verif(this, true, 'Bravo ! Chiasme (Sujet/Lieu - Lieu/Sujet).')">Chiasme</button>
+                <button class="btn-option" onclick="verif(this, false, 'Non.')">Oxymore</button>
+                <button class="btn-option" onclick="verif(this, false, 'Non.')">Anaphore</button>
+            </div>
+            <div class="feedback"></div>
+        </div>
+
+        <div class="question-block">
+            <div class="question-text">28. Question sans réponse attendue :</div>
+            <span class="citation">"Ah ! Fallait-il en croire une amante furieuse ?" (Racine)</span>
+            <div class="options">
+                <button class="btn-option" onclick="verif(this, false, 'Non.')">Interrogation indirecte</button>
+                <button class="btn-option" onclick="verif(this, true, 'Oui, c\'est une question rhétorique (ou oratoire).')">Question Rhétorique</button>
+                <button class="btn-option" onclick="verif(this, false, 'Non.')">Litote</button>
+                <button class="btn-option" onclick="verif(this, false, 'Non.')">Antiphrase</button>
+            </div>
+            <div class="feedback"></div>
+        </div>
+
+        <div class="question-block">
+            <div class="question-text">29. Grande exagération :</div>
+            <span class="citation">"Verser des torrents de larmes."</span>
+            <div class="options">
+                <button class="btn-option" onclick="verif(this, false, 'Non.')">Pléonasme</button>
+                <button class="btn-option" onclick="verif(this, true, 'Oui, hyperbole classique.')">Hyperbole</button>
+                <button class="btn-option" onclick="verif(this, false, 'Non.')">Gradation</button>
+                <button class="btn-option" onclick="verif(this, false, 'Non.')">Métaphore</button>
+            </div>
+            <div class="feedback"></div>
+        </div>
+
+        <div class="question-block">
+            <div class="question-text">30. La Mort en personne :</div>
+            <span class="citation">"Et la Mort, brandissant sa faux, s'avança."</span>
+            <div class="options">
+                <button class="btn-option" onclick="verif(this, false, 'Non.')">Métaphore</button>
+                <button class="btn-option" onclick="verif(this, true, 'Exact ! Idée abstraite devenue un personnage.')">Allégorie</button>
+                <button class="btn-option" onclick="verif(this, false, 'Non.')">Métonymie</button>
+                <button class="btn-option" onclick="verif(this, false, 'Non.')">Comparaison</button>
+            </div>
+            <div class="feedback"></div>
+        </div>
+
+    </div>
+
+    <div id="score-bar">Score : <span id="current-score">0</span> / 30</div>
+
+    <script>
+        // Gestion de la carte mentale
+        function toggleDetails(card) {
+            document.querySelectorAll('.figure-card.active').forEach(c => {
+               if(c !== card) c.classList.remove('active');
+            });
+            card.classList.toggle('active');
+        }
+
+        // Gestion du Quiz et Score
+        let score = 0;
+        let answeredCount = 0;
+
+        function verif(btn, isCorrect, explanation) {
+            const parentBlock = btn.closest('.question-block');
+            if(parentBlock.classList.contains('answered')) return;
+            
+            parentBlock.classList.add('answered');
+            
+            const feedbackDiv = parentBlock.querySelector('.feedback');
+            const allButtons = parentBlock.querySelectorAll('.btn-option');
+
+            allButtons.forEach(b => b.classList.add('disabled'));
+
+            if (isCorrect) {
+                btn.classList.add('correct');
+                feedbackDiv.innerHTML = `<span style="color:#27ae60; font-weight:bold; font-size:1.1em">✔ Correct !</span><br>${explanation}`;
+                feedbackDiv.style.backgroundColor = "#e8f5e9";
+                feedbackDiv.style.border = "1px solid #c3e6cb";
+                score++;
+            } else {
+                btn.classList.add('wrong');
+                feedbackDiv.innerHTML = `<span style="color:#c0392b; font-weight:bold; font-size:1.1em">✘ Faux.</span><br>${explanation}`;
+                feedbackDiv.style.backgroundColor = "#f8d7da";
+                feedbackDiv.style.border = "1px solid #f5c6cb";
+                
+                // Montrer la bonne réponse
+                allButtons.forEach(b => {
+                    if (b.getAttribute('onclick').includes('true')) {
+                        b.style.border = "2px solid #27ae60";
+                    }
+                });
+            }
+            
+            feedbackDiv.classList.add('show');
+            answeredCount++;
+            document.getElementById('current-score').innerText = score;
+            
+            const scoreBar = document.getElementById('score-bar');
+            if (!scoreBar.classList.contains('visible')) {
+                scoreBar.classList.add('visible');
+            }
+            
+            // Message de fin (30 questions)
+            if(answeredCount === 30) {
+                setTimeout(() => {
+                    let msg = "";
+                    if(score >= 25) msg = "Excellent ! Tu es un expert des figures de style.";
+                    else if(score >= 15) msg = "Bon travail ! Tu connais l'essentiel.";
+                    else msg = "Courage ! Relis la carte mentale et réessaie.";
+                    alert(`Quiz terminé ! Score final : ${score}/30\n${msg}`);
+                }, 500);
+            }
+        }
+    </script>
+</body>
+</html>
